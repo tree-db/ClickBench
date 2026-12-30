@@ -1,0 +1,3924 @@
+{
+  "common_ok_queries": [
+    "r01_select_pod_info",
+    "r02_select_container_mem_regex",
+    "r03_rec_cpu_sum_irate",
+    "r09_alert_cpu_overcommit",
+    "s01_stat_cpu_utilisation",
+    "s02_stat_cpu_requests_commitment",
+    "s03_stat_memory_utilisation",
+    "s05_stat_phase_changes_24h",
+    "s06_stat_cpu_seconds_by_ns_24h",
+    "s07_30m_cpu_by_ns",
+    "s08_30m_topk10_pod_cpu",
+    "s09_6h_mem_rss_by_ns",
+    "s10_6h_avg_over_time_cpu",
+    "s11_24h_cpu_by_ns",
+    "s17_6h_bottomk10_pod_cpu",
+    "s18_6h_mem_delta_by_ns",
+    "s19_24h_mem_stddev_by_ns",
+    "d01_7d_node_cpu_mode",
+    "d02_7d_node_mem_avail",
+    "d03_7d_deriv_ws",
+    "d04_30d_node_cpu_increase",
+    "d05_30d_workload_ws",
+    "d08_7d_rest_client_p99",
+    "c03_30d_quantile_p95_fleet"
+  ],
+  "days": 29.9998,
+  "horizons": [
+    "rule",
+    "stat",
+    "30m",
+    "6h",
+    "24h",
+    "7d",
+    "30d",
+    "30d-hc"
+  ],
+  "machine": "m7g-4xlarge",
+  "machines": [
+    "m7g-4xlarge"
+  ],
+  "queries": [
+    {
+      "horizon": "rule",
+      "name": "r01_select_pod_info",
+      "series_matched": 640,
+      "source": "selector primitive inside kube_pod_info:... rules (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/rules/apps.libsonnet#L31-L40)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.12200126700008695,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.031530001000646735
+        },
+        "cortex": {
+          "cold_s": 0.07379510699865932,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.01737124600003881
+        },
+        "elasticsearch": {
+          "cold_s": 2.848920004995307,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.2111248339933809
+        },
+        "mimir": {
+          "cold_s": 0.07123083799888263,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.015702625998528674
+        },
+        "prometheus": {
+          "cold_s": 0.011221374999877298,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.0039814790015952894
+        },
+        "thanos": {
+          "cold_s": 0.04113966400109348,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.011342411999066826
+        },
+        "thanos-query-frontend": {
+          "cold_s": 0.06586117799997737,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.025937202000932302
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.15734733000044798,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.007665570000426669
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.1178746109999338,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.004734877999908349
+        }
+      },
+      "type": "instant"
+    },
+    {
+      "horizon": "rule",
+      "name": "r02_select_container_mem_regex",
+      "series_matched": 25600,
+      "source": "cAdvisor selector idiom (image!=\"\" + regex) from working_set rule (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/rules/apps.libsonnet#L56-L62)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.2317241320015455,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.09923785799946927
+        },
+        "cortex": {
+          "cold_s": 0.7489432120000856,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.6384448509998037
+        },
+        "elasticsearch": {
+          "cold_s": 5.035751470015384,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.504833733983105
+        },
+        "mimir": {
+          "cold_s": 0.6065627550015051,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.4870802570003434
+        },
+        "prometheus": {
+          "cold_s": 0.15832064999995055,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.13675235500159033
+        },
+        "thanos": {
+          "cold_s": 0.3479749729995092,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.3036884100001771
+        },
+        "thanos-query-frontend": {
+          "cold_s": 0.8544105300006777,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.7921269830003439
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.7666016749999471,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.27018688800035306
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.466555599000003,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.14278814299996156
+        }
+      },
+      "type": "instant"
+    },
+    {
+      "horizon": "rule",
+      "name": "r03_rec_cpu_sum_irate",
+      "series_matched": 38400,
+      "source": "node_namespace_pod_container:container_cpu_usage_seconds_total:sum_irate (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/rules/apps.libsonnet#L41-L50)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.35858537000058277,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.1922279050013458
+        },
+        "cortex": {
+          "cold_s": 1.2529616829997394,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.9439007950004452
+        },
+        "elasticsearch": {
+          "cold_s": 6.694778712000698,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.6250644889951218
+        },
+        "mimir": {
+          "cold_s": 1.5411213080005837,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.5097323189984309
+        },
+        "prometheus": {
+          "cold_s": 0.32757177500025136,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.27335881700128084
+        },
+        "thanos": {
+          "cold_s": 0.47439674400084186,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.4136482209996757
+        },
+        "thanos-query-frontend": {
+          "cold_s": 0.8747272810014692,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.7926147680009308
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 1.166599748000408,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.46428584800014505
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.7816972379996514,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.2550069799999619
+        }
+      },
+      "type": "instant"
+    },
+    {
+      "horizon": "rule",
+      "name": "r04_rec_working_set_join",
+      "series_matched": 38400,
+      "source": "node_namespace_pod_container:container_memory_working_set_bytes (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/rules/apps.libsonnet#L56-L62)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.320359297998948,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.19577740299973811
+        },
+        "cortex": {
+          "cold_s": 0.9374873460001254,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.8434096420005517
+        },
+        "elasticsearch": {
+          "cold_s": 0.45085709198610857,
+          "error": "query got unexpected status 400: {\"status\":\"error\",\"errorType\":\"bad_data\",\"error\":\"Found 1 problem\\nline 0:1: vector matching requires operands with concrete label sets [container_memory_working_set_bytes{job=\\\"cadvisor\\\", image!=\\\"\\\"} * on (cluster, namespace, pod) group_left(node) topk by(cluster, namespace, pod) ( 1, max by(cluster, namespace, pod, node) (kube_pod_info{node!=\\\"\\\"}) )]\"}",
+          "match": null,
+          "ok": false,
+          "warm_s": 0.013269101007608697
+        },
+        "mimir": {
+          "cold_s": 1.019197443001758,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.8371933820017148
+        },
+        "prometheus": {
+          "cold_s": 0.22826953600088018,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.21377719799966144
+        },
+        "thanos": {
+          "cold_s": 0.3832882700007758,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.33965389799959667
+        },
+        "thanos-query-frontend": {
+          "cold_s": 0.8700371949998953,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.8341064800006279
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 1.0682590890000938,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.4373414990004676
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.6655862200000229,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.2512123149999752
+        }
+      },
+      "type": "instant"
+    },
+    {
+      "horizon": "rule",
+      "name": "r05_rec_ns_cpu_requests",
+      "series_matched": 51200,
+      "source": "namespace_cpu:kube_pod_container_resource_requests:sum (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/rules/apps.libsonnet#L149-L161)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.40614081700005045,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.19975041699944995
+        },
+        "cortex": {
+          "cold_s": 1.0783430769988627,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.832575717000509
+        },
+        "elasticsearch": {
+          "cold_s": 0.45585458498680964,
+          "error": "query got unexpected status 400: {\"status\":\"error\",\"errorType\":\"bad_data\",\"error\":\"Found 1 problem\\nline 0:271: comparison operators are only supported at the top-level at this time [kube_pod_status_phase{phase=~\\\"Pending|Running\\\"} == 1]\"}",
+          "match": null,
+          "ok": false,
+          "warm_s": 0.013691840984392911
+        },
+        "mimir": {
+          "cold_s": 1.206669454000803,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.47589561700078775
+        },
+        "prometheus": {
+          "cold_s": 0.2734362829996826,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.2616236260000733
+        },
+        "thanos": {
+          "cold_s": 0.3905724169999303,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.3460337399992568
+        },
+        "thanos-query-frontend": {
+          "cold_s": 0.397763341999962,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.3504999979995773
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 2.1970967959996415,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.4399007789997995
+        },
+        "victoriametrics-single": {
+          "cold_s": 1.2393290029999662,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.20645603699995263
+        }
+      },
+      "type": "instant"
+    },
+    {
+      "horizon": "rule",
+      "name": "r06_rec_pod_owner_relabel",
+      "series_matched": 15360,
+      "source": "namespace_workload_pod:kube_pod_owner:relabel (Deployment) (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/rules/apps.libsonnet#L247)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.21626913399995829,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.11665846299911209
+        },
+        "cortex": {
+          "cold_s": 0.4431987650004885,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.3602126500009035
+        },
+        "elasticsearch": {
+          "cold_s": 0.4879508090089075,
+          "error": "query got unexpected status 400: {\"status\":\"error\",\"errorType\":\"bad_data\",\"error\":\"Found 2 problems\\nline 0:61: vector matching requires operands with concrete label sets [label_replace( kube_pod_owner{job=\\\"kube-state-metrics\\\", owner_kind=\\\"ReplicaSet\\\"}, \\\"replicaset\\\", \\\"$1\\\", \\\"owner_name\\\", \\\"(.*)\\\" ) * on(replicaset, namespace, cluster) group_left(owner_name) topk by(replicaset, namespace, cluster) ( 1, max by (replicaset, namespace, owner_name, cluster) ( kube_replicaset_owner{job=\\\"kube-state-metrics\\\", owner_kind=\\\"Deployment\\\"} ) )]\\nline 0:61: [label_replace] is only supported inside a `by(...)` aggregation, but was used as an operand of a binary operator [label_replace( kube_pod_owner{job=\\\"kube-state-metrics\\\", owner_kind=\\\"ReplicaSet\\\"}, \\\"replicaset\\\", \\\"$1\\\", \\\"owner_name\\\", \\\"(.*)\\\" )]\"}",
+          "match": null,
+          "ok": false,
+          "warm_s": 0.014785712002776563
+        },
+        "mimir": {
+          "cold_s": 0.5020694669983641,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.36973054600093747
+        },
+        "prometheus": {
+          "cold_s": 0.1253295309998066,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.11626805499872717
+        },
+        "thanos": {
+          "cold_s": 0.2496231489985803,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.20795045199884044
+        },
+        "thanos-query-frontend": {
+          "cold_s": 0.4073598540016974,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.35807518900037394
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.616573251999398,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.20017229600034625
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.4515120930000194,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.1275742419998096
+        }
+      },
+      "type": "instant"
+    },
+    {
+      "horizon": "rule",
+      "name": "r07_rec_pod_owner_job_or",
+      "series_matched": 0,
+      "source": "namespace_workload_pod:kube_pod_owner:relabel (Job variant) (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/rules/apps.libsonnet#L298)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.0654304809995665,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.03419543500058353
+        },
+        "cortex": {
+          "cold_s": 0.042656314000851125,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.004927359999783221
+        },
+        "elasticsearch": {
+          "cold_s": 0.46564422399387695,
+          "error": "query got unexpected status 400: {\"status\":\"error\",\"errorType\":\"bad_data\",\"error\":\"Found 1 problem\\nline 0:167: [label_join] is only supported inside a `by(...)` aggregation, but was used as an operand of a binary operator [label_join( kube_pod_owner{job=\\\"kube-state-metrics\\\", owner_kind=\\\"Job\\\"}, \\\"workload\\\", \\\"/\\\", \\\"owner_name\\\" )]\"}",
+          "match": null,
+          "ok": false,
+          "warm_s": 0.01408541199634783
+        },
+        "mimir": {
+          "cold_s": 0.03552423600194743,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.0030222150016925298
+        },
+        "prometheus": {
+          "cold_s": 0.008618883000963251,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.001565784999911557
+        },
+        "thanos": {
+          "cold_s": 0.0300095490001695,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.002527476000977913
+        },
+        "thanos-query-frontend": {
+          "cold_s": 0.031603421999534476,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.00358952200076601
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.05705467099960515,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.0016304079999827081
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.0414332860000286,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.0016357829999833484
+        }
+      },
+      "type": "instant"
+    },
+    {
+      "horizon": "rule",
+      "name": "r08_alert_pod_not_ready",
+      "series_matched": 64000,
+      "source": "KubePodNotReady alert, adapted (dataset lacks kube_pod_status_ready/status_reason) (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/alerts/apps_alerts.libsonnet#L56-L82)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.4411155569996481,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.2668217240006925
+        },
+        "cortex": {
+          "cold_s": 1.2012572299991007,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.0082914269987668
+        },
+        "elasticsearch": {
+          "cold_s": 0.4568407899932936,
+          "error": "query got unexpected status 400: {\"status\":\"error\",\"errorType\":\"bad_data\",\"error\":\"Found 3 problems\\nline 0:1: set operator [unless] is not supported at this time [sum by (namespace, pod, cluster) ( max by (namespace, pod, cluster) ( kube_pod_status_phase{job=\\\"kube-state-metrics\\\", phase=~\\\"Pending|Unknown|Failed\\\"} ) * on (namespace, pod, cluster) group_left() topk by (namespace, pod, cluster) ( 1, max by (namespace, pod, owner_kind, cluster) (kube_pod_owner{owner_kind!=\\\"Job\\\"}) ) ) > 0 unless on (namespace, pod, cluster) kube_pod_status_phase{job=\\\"kube-state-metrics\\\", phase=\\\"Succeeded\\\"} == 1]\\nline 0:1: comparison operators are only supported at the top-level at this time [sum by (namespace, pod, cluster) ( max by (namespace, pod, cluster) ( kube_pod_status_phase{job=\\\"kube-state-metrics\\\", phase=~\\\"Pending|Unknown|Failed\\\"} ) * on (namespace, pod, cluster) group_left() topk by (namespace, pod, cluster) ( 1, max by (namespace, pod, owner_kind, cluster) (kube_pod_owner{owner_kind!=\\\"Job\\\"}) ) ) > 0]\\nline 0:362: comparison operators are only supported at the top-level at this time [kube_pod_status_phase{job=\\\"kube-state-metrics\\\", phase=\\\"Succeeded\\\"} == 1]\"}",
+          "match": null,
+          "ok": false,
+          "warm_s": 0.017888859001686797
+        },
+        "mimir": {
+          "cold_s": 1.413988378997601,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.2392261840032006
+        },
+        "prometheus": {
+          "cold_s": 0.33377998399919306,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.2975834119988576
+        },
+        "thanos": {
+          "cold_s": 0.4619353449998016,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.4284403729998303
+        },
+        "thanos-query-frontend": {
+          "cold_s": 0.4882553410006949,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.43654581800001324
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 2.2907096700000693,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.5094228929992823
+        },
+        "victoriametrics-single": {
+          "cold_s": 1.052324403000057,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.2014214720002201
+        }
+      },
+      "type": "instant"
+    },
+    {
+      "horizon": "rule",
+      "name": "r09_alert_cpu_overcommit",
+      "series_matched": 30,
+      "source": "KubeCPUOvercommit alert, classic arm (dataset lacks kube_node_role) (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/alerts/resource_alerts.libsonnet#L119-L130)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.09477253699878929,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.030131405999782146
+        },
+        "cortex": {
+          "cold_s": 0.06225815700054227,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.0035880319992429577
+        },
+        "elasticsearch": {
+          "cold_s": 2.0501077479857486,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.18172874400625005
+        },
+        "mimir": {
+          "cold_s": 0.056039077000605175,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.006870729001093423
+        },
+        "prometheus": {
+          "cold_s": 0.009565528000166523,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.0016804540009616176
+        },
+        "thanos": {
+          "cold_s": 0.02889496500029054,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.0029958280010760063
+        },
+        "thanos-query-frontend": {
+          "cold_s": 0.037733739000032074,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.0038692720008839387
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.12608942599945294,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.002195021999796154
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.10066730900007315,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.00237116199969023
+        }
+      },
+      "type": "instant"
+    },
+    {
+      "horizon": "stat",
+      "name": "s01_stat_cpu_utilisation",
+      "series_matched": 1,
+      "source": "cluster dashboard cpuUtilisation stat (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/dashboards/resources/queries/cluster.libsonnet#L18-L19)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.059758951001640526,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.013834581999617512
+        },
+        "cortex": {
+          "cold_s": 0.041282523998233955,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.002310129999386845
+        },
+        "elasticsearch": {
+          "cold_s": 1.7190111739910208,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.18317949498305097
+        },
+        "mimir": {
+          "cold_s": 0.04153856899938546,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.0027690159986377694
+        },
+        "prometheus": {
+          "cold_s": 0.006536121998578892,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.0010454879993631039
+        },
+        "thanos": {
+          "cold_s": 0.034354645998973865,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.002002274999540532
+        },
+        "thanos-query-frontend": {
+          "cold_s": 0.03581874900010007,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.0030237489991122857
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.09671933800018451,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.0014840129997537588
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.06841936499995427,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.001725682999676792
+        }
+      },
+      "type": "instant"
+    },
+    {
+      "horizon": "stat",
+      "name": "s02_stat_cpu_requests_commitment",
+      "series_matched": 30,
+      "source": "cluster dashboard cpuRequestsCommitment stat (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/dashboards/resources/queries/cluster.libsonnet#L21-L22)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.09487401599835721,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.02831535299992538
+        },
+        "cortex": {
+          "cold_s": 0.04951565800001845,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.0031317390021285973
+        },
+        "elasticsearch": {
+          "cold_s": 2.002125900995452,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.17599649098701775
+        },
+        "mimir": {
+          "cold_s": 0.05547999800182879,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.006282506998104509
+        },
+        "prometheus": {
+          "cold_s": 0.007978014999025618,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.0014738640002178727
+        },
+        "thanos": {
+          "cold_s": 0.032118286999320844,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.002675932000784087
+        },
+        "thanos-query-frontend": {
+          "cold_s": 0.03597480900134542,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.0036478670008364134
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.06407605000003969,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.002147301000150037
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.046824599000046874,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.001906028000121296
+        }
+      },
+      "type": "instant"
+    },
+    {
+      "horizon": "stat",
+      "name": "s03_stat_memory_utilisation",
+      "series_matched": 11,
+      "source": "cluster dashboard memoryUtilisation stat (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/dashboards/resources/queries/cluster.libsonnet#L50-L51)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.09353139100130647,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.029324446000828175
+        },
+        "cortex": {
+          "cold_s": 0.04556502299965359,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.002921998999227071
+        },
+        "elasticsearch": {
+          "cold_s": 1.7489560919930227,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.17738596099661663
+        },
+        "mimir": {
+          "cold_s": 0.049007861998688895,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.006682917999569327
+        },
+        "prometheus": {
+          "cold_s": 0.006997172000410501,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.0012755119987559738
+        },
+        "thanos": {
+          "cold_s": 0.027766465000240714,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.0026062560009449953
+        },
+        "thanos-query-frontend": {
+          "cold_s": 0.03861215500000981,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.003385624000657117
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.1150024279995705,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.002522132999729365
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.0851013100000273,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.003165251000154967
+        }
+      },
+      "type": "instant"
+    },
+    {
+      "horizon": "stat",
+      "name": "s04_stat_peak_cpu_1h",
+      "series_matched": 25600,
+      "source": "max_over_time stat panel (https://github.com/VictoriaMetrics/VictoriaMetrics/blob/07b6070193e806441386832d0bae7bdce4bf5fd5/dashboards/victoriametrics.json#L1709); aggregation-inside-subquery panel (https://github.com/grafana/loki/blob/5901575c8a9a4efa0b27582fbe750a4d67f40dd3/production/loki-mixin/dashboards/dashboard-loki-operational.json#L1854)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.24293993699939165,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.10042472099848965
+        },
+        "cortex": {
+          "cold_s": 3.233398464999482,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 3.106481165999867
+        },
+        "elasticsearch": {
+          "cold_s": 0.4435285599902272,
+          "error": "query got unexpected status 400: {\"status\":\"error\",\"errorType\":\"bad_data\",\"error\":\"Found 1 problem\\nline 0:16: Subquery queries are not supported at this time [sum(rate(container_cpu_usage_seconds_total{job=\\\"cadvisor\\\", cluster=\\\"bench\\\", image!=\\\"\\\"}[5m]))[1h:30s]]\"}",
+          "match": null,
+          "ok": false,
+          "warm_s": 0.012610935984412208
+        },
+        "mimir": {
+          "cold_s": 2.7705038559979585,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 2.5807115370007523
+        },
+        "prometheus": {
+          "cold_s": 1.1770825810017413,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.1468907640010002
+        },
+        "thanos": {
+          "cold_s": 1.0161713240013341,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.9067922750000434
+        },
+        "thanos-query-frontend": {
+          "cold_s": 0.977987251999366,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.978854377000971
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.6683714860000691,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.21633489499981806
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.40608164499963095,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.07354350300010992
+        }
+      },
+      "type": "instant"
+    },
+    {
+      "horizon": "stat",
+      "name": "s05_stat_phase_changes_24h",
+      "series_matched": 12800,
+      "source": "restarts stat panel (changes over a day) (https://github.com/VictoriaMetrics/VictoriaMetrics/blob/07b6070193e806441386832d0bae7bdce4bf5fd5/dashboards/victoriametrics.json#L53)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.782134004000909,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.41255312300017977
+        },
+        "cortex": {
+          "cold_s": 17.606578891001845,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 16.734862028999487
+        },
+        "elasticsearch": {
+          "cold_s": 5.180226939992281,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.5645212279923726
+        },
+        "mimir": {
+          "cold_s": 16.390480186000786,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 15.673540807998506
+        },
+        "prometheus": {
+          "cold_s": 6.697815412000637,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 5.050099484000384
+        },
+        "thanos": {
+          "cold_s": 4.349588152999786,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.8511921779991098
+        },
+        "thanos-query-frontend": {
+          "cold_s": 4.5983414399997855,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.9859474140012026
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 3.331498980000106,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.5609726020002199
+        },
+        "victoriametrics-single": {
+          "cold_s": 1.6995460840003034,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.18484781400002248
+        }
+      },
+      "type": "instant"
+    },
+    {
+      "horizon": "stat",
+      "name": "s06_stat_cpu_seconds_by_ns_24h",
+      "series_matched": 25600,
+      "source": "sum(increase(...[24h])) churn stat panel (https://github.com/VictoriaMetrics/VictoriaMetrics/blob/07b6070193e806441386832d0bae7bdce4bf5fd5/dashboards/victoriametrics.json#L4058)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.7793644909997965,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.37132419500085234
+        },
+        "cortex": {
+          "cold_s": 40.15958211800171,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 39.21680567899966
+        },
+        "elasticsearch": {
+          "cold_s": 5.063574399013305,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.4961927959811874
+        },
+        "mimir": {
+          "cold_s": 10.039535777003039,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 5.16643258899785
+        },
+        "prometheus": {
+          "cold_s": 28.682065495000643,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 11.786200758000632
+        },
+        "thanos": {
+          "cold_s": 23.341022144000817,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 4.194831905999308
+        },
+        "thanos-query-frontend": {
+          "cold_s": 23.364550539999982,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 4.183394411998961
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 1.628093995999734,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 1.0589777730001515
+        },
+        "victoriametrics-single": {
+          "cold_s": 1.5739788850000878,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.24517003800019666
+        }
+      },
+      "type": "instant"
+    },
+    {
+      "horizon": "30m",
+      "name": "s07_30m_cpu_by_ns",
+      "series_matched": 25600,
+      "source": "cluster dashboard cpuUsage by namespace graph (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/dashboards/resources/queries/cluster.libsonnet#L27-L28)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.1756290989997069,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.07576389000132622
+        },
+        "cortex": {
+          "cold_s": 1.6087290270006633,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.5284007150003163
+        },
+        "elasticsearch": {
+          "cold_s": 7.373052959999768,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 3.2414165990194306
+        },
+        "mimir": {
+          "cold_s": 0.7034556670005259,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.31945043399900896
+        },
+        "prometheus": {
+          "cold_s": 0.48817630099983944,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.45885125499989954
+        },
+        "thanos": {
+          "cold_s": 0.6031511660003162,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.5486635960005515
+        },
+        "thanos-query-frontend": {
+          "cold_s": 0.6258165479994204,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.5832272700008616
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.7217532200002097,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.2367707880002854
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.42275558300025295,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.10855516200035709
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "30m",
+      "name": "s08_30m_topk10_pod_cpu",
+      "series_matched": 25600,
+      "source": "top-consumers panel (topk over per-pod rate) (https://github.com/grafana/loki/blob/5901575c8a9a4efa0b27582fbe750a4d67f40dd3/production/loki-mixin/dashboards/dashboard-loki-operational.json#L378)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.2606063620005443,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.11414351300118142
+        },
+        "cortex": {
+          "cold_s": 2.4208165780000854,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 2.286821278001298
+        },
+        "elasticsearch": {
+          "cold_s": 23.959518095012754,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 18.26627483201446
+        },
+        "mimir": {
+          "cold_s": 1.1882096449990058,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.4234472169991932
+        },
+        "prometheus": {
+          "cold_s": 1.0096393980002176,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.9469980359990586
+        },
+        "thanos": {
+          "cold_s": 0.8543150100013008,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.8329746480012545
+        },
+        "thanos-query-frontend": {
+          "cold_s": 0.9394018310013053,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.8276807679994818
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 1.0089231910005765,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.5442289600005097
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.685949141999572,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.39916671299988593
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "6h",
+      "name": "s09_6h_mem_rss_by_ns",
+      "series_matched": 25600,
+      "source": "cluster dashboard memoryUsage by namespace graph (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/dashboards/resources/queries/cluster.libsonnet#L59-L60)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.27729417699993064,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.13598840899976494
+        },
+        "cortex": {
+          "cold_s": 9.565946121001616,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 9.198237740998593
+        },
+        "elasticsearch": {
+          "cold_s": 14.050516435992904,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 10.044990102003794
+        },
+        "mimir": {
+          "cold_s": 2.5390084280006704,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.4546962370004621
+        },
+        "prometheus": {
+          "cold_s": 9.81453823800075,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 2.935396586999559
+        },
+        "thanos": {
+          "cold_s": 8.94378592099929,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.6878997920011898
+        },
+        "thanos-query-frontend": {
+          "cold_s": 8.965571048998754,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.7324365259992192
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.9278910190005263,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.499158353999519
+        },
+        "victoriametrics-single": {
+          "cold_s": 1.6278083669999432,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.2821822490000159
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "6h",
+      "name": "s10_6h_avg_over_time_cpu",
+      "series_matched": 3840,
+      "source": "avg_over_time smoothing panel (https://github.com/grafana/jsonnet-libs/blob/9d4cbb7eb67006ced340fa77da061b141a9287a5/aerospike-mixin/signals/overview.libsonnet#L83)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.3243966949994501,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.18411067800116143
+        },
+        "cortex": {
+          "cold_s": 2.991188083000452,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 2.827954446001968
+        },
+        "elasticsearch": {
+          "cold_s": 11.50730723599554,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 7.208951766981045
+        },
+        "mimir": {
+          "cold_s": 2.2724843169999076,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 2.112612012999307
+        },
+        "prometheus": {
+          "cold_s": 2.076728333000574,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.029243981000036
+        },
+        "thanos": {
+          "cold_s": 1.6660643579998577,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.4641313420015649
+        },
+        "thanos-query-frontend": {
+          "cold_s": 5.387751890999425,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 4.194396976999997
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.666564223000023,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.43420902300022135
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.7289222760000484,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.41887202599991724
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "24h",
+      "name": "s11_24h_cpu_by_ns",
+      "series_matched": 25600,
+      "source": "cluster dashboard cpuUsage by namespace graph, 24h (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/dashboards/resources/queries/cluster.libsonnet#L27-L28)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.6826681189995725,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.4256144279988803
+        },
+        "cortex": {
+          "cold_s": 36.511120551000204,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 35.5223843499989
+        },
+        "elasticsearch": {
+          "cold_s": 44.6046794889844,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 42.651252168026986
+        },
+        "mimir": {
+          "cold_s": 8.550325518001046,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 5.963071402999049
+        },
+        "prometheus": {
+          "cold_s": 13.421325231000083,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 10.065935186999923
+        },
+        "thanos": {
+          "cold_s": 7.9616017659991485,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 3.7058002250014397
+        },
+        "thanos-query-frontend": {
+          "cold_s": 11.67352170599952,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 4.092903398000999
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 1.848864290000165,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 1.2540945060000013
+        },
+        "victoriametrics-single": {
+          "cold_s": 1.8199869469999612,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.5177664099996946
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "24h",
+      "name": "s12_24h_offset_dod_cpu",
+      "series_matched": 6400,
+      "source": "day-over-day comparison panel (offset 24h) (https://github.com/grafana/loki/blob/5901575c8a9a4efa0b27582fbe750a4d67f40dd3/production/loki-mixin/dashboards/dashboard-loki-operational.json#L284)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.7972359800005506,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.4515765799988003
+        },
+        "cortex": {
+          "cold_s": 16.41708635699979,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 15.987147911000648
+        },
+        "elasticsearch": {
+          "cold_s": 0.47236025499296375,
+          "error": "query got unexpected status 400: {\"status\":\"error\",\"errorType\":\"bad_data\",\"error\":\"Found 1 problem\\nline 0:1: binary expressions with different offsets are not supported at this time [sum by (namespace) (node_namespace_pod_container:container_cpu_usage_seconds_total:sum_rate5m{cluster=\\\"bench\\\", namespace=~\\\"ns-[0-4]\\\"}) / sum by (namespace) (node_namespace_pod_container:container_cpu_usage_seconds_total:sum_rate5m{cluster=\\\"bench\\\", namespace=~\\\"ns-[0-4]\\\"} offset 24h)]\"}",
+          "match": null,
+          "ok": false,
+          "warm_s": 0.01344606201746501
+        },
+        "mimir": {
+          "cold_s": 4.122656547999213,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 3.1204258679972554
+        },
+        "prometheus": {
+          "cold_s": 4.444898166999337,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 3.612673049001387
+        },
+        "thanos": {
+          "cold_s": 1.891167697000128,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.859510351998324
+        },
+        "thanos-query-frontend": {
+          "cold_s": 2.7363930020001135,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.9669456889987487
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 5.110456039999917,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.6281443139996554
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.7618946600000527,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.12841035900009956
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "24h",
+      "name": "s13_24h_node_cpu_usage",
+      "series_matched": 120,
+      "source": "Nodes dashboard CPU Usage panel (count without + ignoring(cpu) group_left) (https://github.com/prometheus/node_exporter/blob/b401dcfc667cee0a5d29232bab51a8ce1c58ec07/docs/node-mixin/lib/prom-mixin.libsonnet#L72-L90)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.1301329119996808,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.058734300000651274
+        },
+        "cortex": {
+          "cold_s": 0.5771830110024894,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.38745238600313314
+        },
+        "elasticsearch": {
+          "cold_s": 0.4510825799952727,
+          "error": "query got unexpected status 400: {\"status\":\"error\",\"errorType\":\"bad_data\",\"error\":\"Found 2 problems\\nline 0:1: vector matching requires operands with concrete label sets [( 1 - sum without (mode) ( rate(node_cpu_seconds_total{job=\\\"node-exporter\\\", cluster=\\\"bench\\\", mode=~\\\"idle|iowait|steal\\\"}[5m]) ) ) / ignoring (cpu) group_left count without (cpu, mode) ( node_cpu_seconds_total{job=\\\"node-exporter\\\", cluster=\\\"bench\\\", mode=\\\"idle\\\"} )]\\nline 0:3: binary expressions with WITHOUT are not supported at this time [1 - sum without (mode) ( rate(node_cpu_seconds_total{job=\\\"node-exporter\\\", cluster=\\\"bench\\\", mode=~\\\"idle|iowait|steal\\\"}[5m]) )]\"}",
+          "match": null,
+          "ok": false,
+          "warm_s": 0.013666857004864141
+        },
+        "mimir": {
+          "cold_s": 0.3089098499985994,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.07354708499769913
+        },
+        "prometheus": {
+          "cold_s": 0.3073435939986666,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.13428394500078866
+        },
+        "thanos": {
+          "cold_s": 0.16020651100006944,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.040471784999681404
+        },
+        "thanos-query-frontend": {
+          "cold_s": 0.41662650000034773,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.252453269000398
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.19511475899980724,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.026260075000209326
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.1495011209999575,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.023629994000202714
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "24h",
+      "name": "s14_24h_iops_by_pod",
+      "series_matched": 51200,
+      "source": "Compute Resources namespace IOPS(Reads+Writes) panel (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/dashboards/resources/queries/namespace.libsonnet#L111-L112)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 2.9413903700005903,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 2.1876559859992994
+        },
+        "cortex": {
+          "cold_s": 151.72979113600013,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 148.3288484370023
+        },
+        "elasticsearch": {
+          "cold_s": 0.4622749260161072,
+          "error": "query got unexpected status 400: {\"status\":\"error\",\"errorType\":\"bad_data\",\"error\":\"Found 1 problem\\nline 0:32: binary operations between different metrics require aggregating both operands by the labels to match on, such as sum by (instance) (a) / sum by (instance) (b) [rate(container_fs_reads_total{job=\\\"cadvisor\\\", cluster=\\\"bench\\\", device=\\\"sda\\\"}[5m]) + rate(container_fs_writes_total{job=\\\"cadvisor\\\", cluster=\\\"bench\\\", device=\\\"sda\\\"}[5m])]\"}",
+          "match": null,
+          "ok": false,
+          "warm_s": 0.013057200005277991
+        },
+        "mimir": {
+          "cold_s": 94.45464670400179,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 92.4798826649967
+        },
+        "prometheus": {
+          "cold_s": 96.91686172799928,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 60.035091443000056
+        },
+        "thanos": {
+          "cold_s": 31.08871404400088,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 9.430453975999626
+        },
+        "thanos-query-frontend": {
+          "cold_s": 80.28218546399876,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 56.064824359998966
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 7.829823651999504,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 6.753952508999646
+        },
+        "victoriametrics-single": {
+          "cold_s": 7.604579137999735,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 5.039581462999649
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "6h",
+      "name": "s15_6h_iops_by_pod",
+      "series_matched": 51200,
+      "source": "Compute Resources namespace IOPS(Reads+Writes) panel (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/dashboards/resources/queries/namespace.libsonnet#L111-L112)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 1.0498441719992115,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.6386107220005215
+        },
+        "cortex": {
+          "cold_s": 37.84070608500042,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 36.56774984400181
+        },
+        "elasticsearch": {
+          "cold_s": 0.45922230402356945,
+          "error": "query got unexpected status 400: {\"status\":\"error\",\"errorType\":\"bad_data\",\"error\":\"Found 1 problem\\nline 0:32: binary operations between different metrics require aggregating both operands by the labels to match on, such as sum by (instance) (a) / sum by (instance) (b) [rate(container_fs_reads_total{job=\\\"cadvisor\\\", cluster=\\\"bench\\\", device=\\\"sda\\\"}[5m]) + rate(container_fs_writes_total{job=\\\"cadvisor\\\", cluster=\\\"bench\\\", device=\\\"sda\\\"}[5m])]\"}",
+          "match": null,
+          "ok": false,
+          "warm_s": 0.01322094799252227
+        },
+        "mimir": {
+          "cold_s": 27.864872684000147,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 26.855835488000594
+        },
+        "prometheus": {
+          "cold_s": 57.002656472001036,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 15.736977056998512
+        },
+        "thanos": {
+          "cold_s": 24.7905364319995,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 3.2556647769997653
+        },
+        "thanos-query-frontend": {
+          "cold_s": 36.81587387500076,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 15.165005204000408
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 2.52898174999973,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 2.1249463550002474
+        },
+        "victoriametrics-single": {
+          "cold_s": 3.9455491990001974,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 1.6805000409999593
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "stat",
+      "name": "s16_stat_resets_by_ns",
+      "series_matched": 25600,
+      "source": "promql compliance resets(demo_cpu_usage_seconds_total[range]) (https://github.com/prometheus/compliance/blob/67b8327a2e93dc28f64d4b21bbce00b362f565d5/promql/promql-test-queries.yml#L224)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.7982906910001475,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.3677737210000487
+        },
+        "cortex": {
+          "cold_s": 40.837471030001325,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 39.50017528399985
+        },
+        "elasticsearch": {
+          "cold_s": 0.4594109689933248,
+          "error": "query got unexpected status 400: {\"status\":\"error\",\"errorType\":\"bad_data\",\"error\":\"Found 1 problem\\nline 0:22: Function [resets] is not yet implemented\"}",
+          "match": null,
+          "ok": false,
+          "warm_s": 0.012745145009830594
+        },
+        "mimir": {
+          "cold_s": 12.882673553998757,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 6.802223483002308
+        },
+        "prometheus": {
+          "cold_s": 28.838742893000017,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 12.049444842999947
+        },
+        "thanos": {
+          "cold_s": 24.447502390999944,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 5.106915194999601
+        },
+        "thanos-query-frontend": {
+          "cold_s": 24.4721111509989,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 5.163612210000792
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 1.6281427049998456,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.0497087070007183
+        },
+        "victoriametrics-single": {
+          "cold_s": 1.570100363000165,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.23808034600006067
+        }
+      },
+      "type": "instant"
+    },
+    {
+      "horizon": "6h",
+      "name": "s17_6h_bottomk10_pod_cpu",
+      "series_matched": 25600,
+      "source": "promql compliance topBottomOp (bottomk) on demo_memory_usage_bytes (https://github.com/prometheus/compliance/blob/67b8327a2e93dc28f64d4b21bbce00b362f565d5/promql/promql-test-queries.yml#L86)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.4638992110012623,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.23403008000059344
+        },
+        "cortex": {
+          "cold_s": 13.023015468002995,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 12.837915637999686
+        },
+        "elasticsearch": {
+          "cold_s": 27.421435250987997,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 24.124498862976907
+        },
+        "mimir": {
+          "cold_s": 3.985762511001667,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 2.119412659001682
+        },
+        "prometheus": {
+          "cold_s": 26.412273736001225,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 5.697147345001213
+        },
+        "thanos": {
+          "cold_s": 23.38925404099973,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 2.4949528199995257
+        },
+        "thanos-query-frontend": {
+          "cold_s": 23.43989029899967,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 2.4633503780005412
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 1.6701766750002207,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 1.4242182319994754
+        },
+        "victoriametrics-single": {
+          "cold_s": 2.376653882000028,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 1.2084441590000097
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "6h",
+      "name": "s18_6h_mem_delta_by_ns",
+      "series_matched": 25600,
+      "source": "promql compliance extrapolatedRateFunc delta (https://github.com/prometheus/compliance/blob/67b8327a2e93dc28f64d4b21bbce00b362f565d5/promql/promql-test-queries.yml#L177); abs via simpleMathFunc (https://github.com/prometheus/compliance/blob/67b8327a2e93dc28f64d4b21bbce00b362f565d5/promql/promql-test-queries.yml#L171)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.3187917079994804,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.17848265199972957
+        },
+        "cortex": {
+          "cold_s": 14.267940890000318,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 13.811112085000786
+        },
+        "elasticsearch": {
+          "cold_s": 32.95035737199942,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 29.873515485000098
+        },
+        "mimir": {
+          "cold_s": 3.06131161400117,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.750380851997761
+        },
+        "prometheus": {
+          "cold_s": 11.234705499000484,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 4.654451467000399
+        },
+        "thanos": {
+          "cold_s": 9.29001118999986,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 2.0352394780002214
+        },
+        "thanos-query-frontend": {
+          "cold_s": 9.306187783000496,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 2.0290359439986787
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.929426032000265,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.48791861700010486
+        },
+        "victoriametrics-single": {
+          "cold_s": 1.6329424509999626,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.26922147200002655
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "24h",
+      "name": "s19_24h_mem_stddev_by_ns",
+      "series_matched": 25600,
+      "source": "promql compliance simpleAggrOp stddev by(instance) (https://github.com/prometheus/compliance/blob/67b8327a2e93dc28f64d4b21bbce00b362f565d5/promql/promql-test-queries.yml#L72)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.6763078130006761,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.44819041499977175
+        },
+        "cortex": {
+          "cold_s": 35.69548639500135,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 33.99753369800237
+        },
+        "elasticsearch": {
+          "cold_s": 28.7503412909864,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 26.269028833979974
+        },
+        "mimir": {
+          "cold_s": 11.748249515996577,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 6.436707385997579
+        },
+        "prometheus": {
+          "cold_s": 12.52165720800076,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 9.214103247000821
+        },
+        "thanos": {
+          "cold_s": 8.050609761001397,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 3.670860919999541
+        },
+        "thanos-query-frontend": {
+          "cold_s": 11.666476849000901,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 4.1759111880001
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 1.6065755919998992,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 1.2672504310003205
+        },
+        "victoriametrics-single": {
+          "cold_s": 1.6627567260002252,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.5291091109997978
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "7d",
+      "name": "d01_7d_node_cpu_mode",
+      "series_matched": 280,
+      "source": "Nodes dashboard CPU panel, adapted to by-mode (https://github.com/prometheus/node_exporter/blob/b401dcfc667cee0a5d29232bab51a8ce1c58ec07/docs/node-mixin/lib/prom-mixin.libsonnet#L84-L90)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.2124076559994137,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.050362961999780964
+        },
+        "cortex": {
+          "cold_s": 2.5174458010005765,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.8853732150018914
+        },
+        "elasticsearch": {
+          "cold_s": 4.33206051500747,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.4869454310100991
+        },
+        "mimir": {
+          "cold_s": 1.0960481629990682,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.5286755600027391
+        },
+        "prometheus": {
+          "cold_s": 1.411371449001308,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.0746044759998767
+        },
+        "thanos": {
+          "cold_s": 0.8441651860011916,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.2856281139993371
+        },
+        "thanos-query-frontend": {
+          "cold_s": 1.2261496200007969,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.44629095900018
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.41538473700074974,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.050501526000516606
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.18796728999996049,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.019757809000111592
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "7d",
+      "name": "d02_7d_node_mem_avail",
+      "series_matched": 10,
+      "source": "Nodes dashboard memory panel (raw gauge graph) (https://github.com/prometheus/node_exporter/blob/b401dcfc667cee0a5d29232bab51a8ce1c58ec07/docs/node-mixin/lib/prom-mixin.libsonnet#L207-L222)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.14209871599996404,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.02222052899924165
+        },
+        "cortex": {
+          "cold_s": 0.6612305359994934,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.06869166500109714
+        },
+        "elasticsearch": {
+          "cold_s": 2.6316772049758583,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.25053351401584223
+        },
+        "mimir": {
+          "cold_s": 0.2457619530032389,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.02935695100313751
+        },
+        "prometheus": {
+          "cold_s": 0.08397762599997805,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.021662752998963697
+        },
+        "thanos": {
+          "cold_s": 0.10958065100021486,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.021357412000725162
+        },
+        "thanos-query-frontend": {
+          "cold_s": 0.21571343100004015,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.10490107700024964
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.16341134300000704,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.009579012999893166
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.1102492559998609,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.011027591000129178
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "7d",
+      "name": "d03_7d_deriv_ws",
+      "series_matched": 640,
+      "source": "time-until-full panel built on deriv (https://github.com/VictoriaMetrics/VictoriaMetrics/blob/07b6070193e806441386832d0bae7bdce4bf5fd5/dashboards/vmagent.json#L8948)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.48924741100017854,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.20817516799979785
+        },
+        "cortex": {
+          "cold_s": 6.312848220997694,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 4.4808227739995345
+        },
+        "elasticsearch": {
+          "cold_s": 6.86763342100312,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 2.9096755209902767
+        },
+        "mimir": {
+          "cold_s": 2.108987948002323,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.500064994997956
+        },
+        "prometheus": {
+          "cold_s": 3.1891742550014897,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 2.722860681999009
+        },
+        "thanos": {
+          "cold_s": 1.3524189919990022,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.7407410380001238
+        },
+        "thanos-query-frontend": {
+          "cold_s": 5.101221306000298,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 4.179251280000244
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 1.172122398999818,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.3827203839991853
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.5517666470000222,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.30356408099987675
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "30d",
+      "name": "d04_30d_node_cpu_increase",
+      "series_matched": 280,
+      "source": "increase-per-window panel (https://github.com/VictoriaMetrics/VictoriaMetrics/blob/07b6070193e806441386832d0bae7bdce4bf5fd5/dashboards/victoriametrics.json#L4058); shape from Nodes dashboard CPU panel (https://github.com/prometheus/node_exporter/blob/b401dcfc667cee0a5d29232bab51a8ce1c58ec07/docs/node-mixin/lib/prom-mixin.libsonnet#L84-L90)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.28941827100061346,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.09606005900059245
+        },
+        "cortex": {
+          "cold_s": 9.532339279001462,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 7.013106873000652
+        },
+        "elasticsearch": {
+          "cold_s": 5.724496391019784,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 2.2596412190177944
+        },
+        "mimir": {
+          "cold_s": 4.275820275001024,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 1.7129477230009797
+        },
+        "prometheus": {
+          "cold_s": 4.665451951999785,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 4.277205387999857
+        },
+        "thanos": {
+          "cold_s": 2.4254005839993624,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.0382572039998195
+        },
+        "thanos-query-frontend": {
+          "cold_s": 4.248051996999493,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 2.2579726570002094
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.5453358069999013,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.18486469000072248
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.31466120100003536,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.10132630399994014
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "30d",
+      "name": "d05_30d_workload_ws",
+      "series_matched": 10,
+      "source": "workload-detail memory panel, pod-scoped variant (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/dashboards/resources/queries/cluster.libsonnet#L59-L60)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.2245491960002255,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.0339072490005492
+        },
+        "cortex": {
+          "cold_s": 7.0531766090025485,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.3553088749977178
+        },
+        "elasticsearch": {
+          "cold_s": 2.726644757000031,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.2934471960179508
+        },
+        "mimir": {
+          "cold_s": 2.5709822770004394,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.08560194199890248
+        },
+        "prometheus": {
+          "cold_s": 0.32633319300111907,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.0643178540012741
+        },
+        "thanos": {
+          "cold_s": 0.35040552000100433,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.040645312999913585
+        },
+        "thanos-query-frontend": {
+          "cold_s": 0.5300149969989434,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.2316895130006742
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.24440968299950327,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.01733067300028779
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.15233472799991432,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.019132550999984232
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "7d",
+      "name": "d06_7d_iops_by_pod",
+      "series_matched": 51200,
+      "source": "Compute Resources namespace IOPS(Reads+Writes) panel (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/dashboards/resources/queries/namespace.libsonnet#L111-L112)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 14.06893235499956,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 7.125381912001103
+        },
+        "cortex": {
+          "cold_s": 373.1822943199986,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 390.0021488010025
+        },
+        "elasticsearch": {
+          "cold_s": 0.4568137649912387,
+          "error": "query got unexpected status 400: {\"status\":\"error\",\"errorType\":\"bad_data\",\"error\":\"Found 1 problem\\nline 0:32: binary operations between different metrics require aggregating both operands by the labels to match on, such as sum by (instance) (a) / sum by (instance) (b) [rate(container_fs_reads_total{job=\\\"cadvisor\\\", cluster=\\\"bench\\\", device=\\\"sda\\\"}[5m]) + rate(container_fs_writes_total{job=\\\"cadvisor\\\", cluster=\\\"bench\\\", device=\\\"sda\\\"}[5m])]\"}",
+          "match": null,
+          "ok": false,
+          "warm_s": 0.012894868006696925
+        },
+        "mimir": {
+          "cold_s": 124.07581934100017,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 67.17519935600285
+        },
+        "prometheus": {
+          "cold_s": 268.714568641999,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 228.0410580000007
+        },
+        "thanos": {
+          "cold_s": 66.1512047060005,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 300.51165204500103
+        },
+        "thanos-query-frontend": {
+          "cold_s": 161.96974756899908,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 99.76123418499992
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 47.87347246199988,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 13.990508224999758
+        },
+        "victoriametrics-single": {
+          "cold_s": 15.838282484000047,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 8.309744207000222
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "30d",
+      "name": "d07_30d_node_cpu_usage",
+      "series_matched": 120,
+      "source": "Nodes dashboard CPU Usage panel (count without + ignoring(cpu) group_left) (https://github.com/prometheus/node_exporter/blob/b401dcfc667cee0a5d29232bab51a8ce1c58ec07/docs/node-mixin/lib/prom-mixin.libsonnet#L72-L90)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.26247908900040784,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.08976817999973719
+        },
+        "cortex": {
+          "cold_s": 5.142686429000605,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 2.5149080919982225
+        },
+        "elasticsearch": {
+          "cold_s": 0.4696799590019509,
+          "error": "query got unexpected status 400: {\"status\":\"error\",\"errorType\":\"bad_data\",\"error\":\"Found 2 problems\\nline 0:1: vector matching requires operands with concrete label sets [( 1 - sum without (mode) ( rate(node_cpu_seconds_total{job=\\\"node-exporter\\\", cluster=\\\"bench\\\", mode=~\\\"idle|iowait|steal\\\"}[5m]) ) ) / ignoring (cpu) group_left count without (cpu, mode) ( node_cpu_seconds_total{job=\\\"node-exporter\\\", cluster=\\\"bench\\\", mode=\\\"idle\\\"} )]\\nline 0:3: binary expressions with WITHOUT are not supported at this time [1 - sum without (mode) ( rate(node_cpu_seconds_total{job=\\\"node-exporter\\\", cluster=\\\"bench\\\", mode=~\\\"idle|iowait|steal\\\"}[5m]) )]\"}",
+          "match": null,
+          "ok": false,
+          "warm_s": 0.014182392013026401
+        },
+        "mimir": {
+          "cold_s": 2.961723071999586,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.8468770020008378
+        },
+        "prometheus": {
+          "cold_s": 2.119027062000896,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.4650762139990547
+        },
+        "thanos": {
+          "cold_s": 1.1744450890000735,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.4297993410000345
+        },
+        "thanos-query-frontend": {
+          "cold_s": 1.9638043720005953,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.169967894000365
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.40789007999956084,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.11511578299996472
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.27788816900010715,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 0.06066429900010917
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "7d",
+      "name": "d08_7d_rest_client_p99",
+      "series_matched": 600,
+      "source": "Kubelet \"Request duration 99th quantile\" panel (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/dashboards/kubelet.libsonnet#L224); promql compliance histogram_quantile on demo_api_request_duration_seconds_bucket (https://github.com/prometheus/compliance/blob/67b8327a2e93dc28f64d4b21bbce00b362f565d5/promql/promql-test-queries.yml#L230)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 0.3568032380007935,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.11233650800022588
+        },
+        "cortex": {
+          "cold_s": 4.70666331800021,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 3.9023259209971
+        },
+        "elasticsearch": {
+          "cold_s": 4.950469559000339,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.9553841479937546
+        },
+        "mimir": {
+          "cold_s": 1.881159292999655,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.0053680629971495
+        },
+        "prometheus": {
+          "cold_s": 3.076980468998954,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 2.471915137000906
+        },
+        "thanos": {
+          "cold_s": 1.6074414559989236,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.5748072980004508
+        },
+        "thanos-query-frontend": {
+          "cold_s": 2.5945760369995696,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.0165823499992257
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 0.7014445100003286,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.12485486400055379
+        },
+        "victoriametrics-single": {
+          "cold_s": 0.2592298720001054,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.055898544999763544
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "7d",
+      "name": "d09_7d_last_running_by_ns",
+      "series_matched": 12800,
+      "source": "promql compliance last_over_time via simpleTimeAggrOp (https://github.com/prometheus/compliance/blob/67b8327a2e93dc28f64d4b21bbce00b362f565d5/promql/promql-test-queries.yml#L165)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 2.4173723940002674,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 1.0985527459997684
+        },
+        "cortex": {
+          "cold_s": 80.01038238600086,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 76.39990507499897
+        },
+        "elasticsearch": {
+          "cold_s": 0.4420872099872213,
+          "error": "query got unexpected status 400: {\"status\":\"error\",\"errorType\":\"bad_data\",\"error\":\"Found 1 problem\\nline 0:24: comparison operators are only supported at the top-level at this time [last_over_time( kube_pod_status_phase{job=\\\"kube-state-metrics\\\", cluster=\\\"bench\\\", phase=\\\"Running\\\"}[1h] ) == 1]\"}",
+          "match": null,
+          "ok": false,
+          "warm_s": 0.012182531994767487
+        },
+        "mimir": {
+          "cold_s": 20.841577710998536,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 18.580620255001122
+        },
+        "prometheus": {
+          "cold_s": 50.773110768999686,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 46.10631721399841
+        },
+        "thanos": {
+          "cold_s": 19.161544668000715,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 10.734265515999141
+        },
+        "thanos-query-frontend": {
+          "cold_s": 28.02980619200025,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 13.995904850000443
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 14.921771805999924,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 2.159300171999348
+        },
+        "victoriametrics-single": {
+          "cold_s": 3.4163817429998744,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 0.7640586279999297
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "30d-hc",
+      "name": "c01_30d_cpu_by_ns",
+      "series_matched": 25600,
+      "source": "cluster dashboard cpuUsage by namespace graph at 30d (https://github.com/kubernetes-monitoring/kubernetes-mixin/blob/3a304c8daec0c9b592f92faaaaf97dceb812e343/dashboards/resources/queries/cluster.libsonnet#L27-L28)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 9.634498613000687,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 5.198333455999091
+        },
+        "cortex": {
+          "cold_s": 402.7645985470008,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 401.73602403599944
+        },
+        "elasticsearch": {
+          "cold_s": 66.43969178499538,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 62.51131569800782
+        },
+        "mimir": {
+          "cold_s": 138.6960789579971,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 133.26944367800024
+        },
+        "prometheus": {
+          "cold_s": 254.56324512799983,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 241.29724156400152
+        },
+        "thanos": {
+          "cold_s": 687.826767351,
+          "error": "query got unexpected status 422: {\"status\":\"error\",\"errorType\":\"execution\",\"error\":\"proxy Series(): rpc error: code = Aborted desc = receive series from Addr: 127.0.0.1:19091 MinTime: 1704067200000 MaxTime: 9223372036854775807: rpc error: code = Unavailable desc = closing transport due to: connection error: desc = \\\"error reading from server: EOF\\\", received prior goaway: code: NO_ERROR, debug data: \\\"graceful_stop\\\"\"}",
+          "match": null,
+          "ok": false,
+          "warm_s": null
+        },
+        "thanos-query-frontend": {
+          "cold_s": 294.4086907760011,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 118.14033720700172
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 27.87859718099935,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 12.347877162999794
+        },
+        "victoriametrics-single": {
+          "cold_s": 8.164466276999974,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 3.890606912000294
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "30d-hc",
+      "name": "c02_30d_topk10_pod_cpu",
+      "series_matched": 25600,
+      "source": "top-consumers panel (topk over per-pod rate) at 30d (https://github.com/grafana/loki/blob/5901575c8a9a4efa0b27582fbe750a4d67f40dd3/production/loki-mixin/dashboards/dashboard-loki-operational.json#L378)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 9.890600001001076,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 5.472128478000741
+        },
+        "cortex": {
+          "cold_s": 406.0834514260023,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 405.89093952599796
+        },
+        "elasticsearch": {
+          "cold_s": 106.51050511997892,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 99.84573859200464
+        },
+        "mimir": {
+          "cold_s": 143.91275472000052,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 131.91927161700005
+        },
+        "prometheus": {
+          "cold_s": 257.88081819000035,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 244.5796032599992
+        },
+        "thanos": {
+          "cold_s": 768.9133020429999,
+          "error": "query got unexpected status 422: {\"status\":\"error\",\"errorType\":\"execution\",\"error\":\"proxy Series(): rpc error: code = Aborted desc = receive series from Addr: 127.0.0.1:19091 MinTime: 1704067200000 MaxTime: 9223372036854775807: rpc error: code = Unavailable desc = closing transport due to: connection error: desc = \\\"error reading from server: EOF\\\", received prior goaway: code: NO_ERROR, debug data: \\\"graceful_stop\\\"\"}",
+          "match": null,
+          "ok": false,
+          "warm_s": null
+        },
+        "thanos-query-frontend": {
+          "cold_s": 293.36893953899926,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 118.5281782280017
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 37.39810964099979,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 22.320502410999325
+        },
+        "victoriametrics-single": {
+          "cold_s": 17.748365909999848,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 13.646980788999826
+        }
+      },
+      "type": "range"
+    },
+    {
+      "horizon": "30d-hc",
+      "name": "c03_30d_quantile_p95_fleet",
+      "series_matched": 25600,
+      "source": "cross-series quantile panel (median-across-instances) (https://github.com/VictoriaMetrics/VictoriaMetrics/blob/07b6070193e806441386832d0bae7bdce4bf5fd5/dashboards/victoriametrics.json#L6161)",
+      "systems": {
+        "clickhouse": {
+          "cold_s": 8.271726377999585,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 3.9538829880002595
+        },
+        "cortex": {
+          "cold_s": 296.0259526250011,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 287.46172874499825
+        },
+        "elasticsearch": {
+          "cold_s": 39.7546264329867,
+          "error": null,
+          "match": false,
+          "ok": true,
+          "warm_s": 37.492611740977736
+        },
+        "mimir": {
+          "cold_s": 83.63825799799815,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 82.08451506200072
+        },
+        "prometheus": {
+          "cold_s": 146.30612269300036,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 142.18373579099898
+        },
+        "thanos": {
+          "cold_s": 85.54675729599876,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 118.99047325100037
+        },
+        "thanos-query-frontend": {
+          "cold_s": 153.6049009090002,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 88.5512345290008
+        },
+        "victoriametrics-cluster": {
+          "cold_s": 32.33095095600038,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 15.865825520999351
+        },
+        "victoriametrics-single": {
+          "cold_s": 12.000848417999805,
+          "error": null,
+          "match": true,
+          "ok": true,
+          "warm_s": 7.696529378999912
+        }
+      },
+      "type": "range"
+    }
+  ],
+  "queries_by_horizon": {
+    "24h": [
+      "s11_24h_cpu_by_ns",
+      "s12_24h_offset_dod_cpu",
+      "s13_24h_node_cpu_usage",
+      "s14_24h_iops_by_pod",
+      "s19_24h_mem_stddev_by_ns"
+    ],
+    "30d": [
+      "d04_30d_node_cpu_increase",
+      "d05_30d_workload_ws",
+      "d07_30d_node_cpu_usage"
+    ],
+    "30d-hc": [
+      "c01_30d_cpu_by_ns",
+      "c02_30d_topk10_pod_cpu",
+      "c03_30d_quantile_p95_fleet"
+    ],
+    "30m": [
+      "s07_30m_cpu_by_ns",
+      "s08_30m_topk10_pod_cpu"
+    ],
+    "6h": [
+      "s09_6h_mem_rss_by_ns",
+      "s10_6h_avg_over_time_cpu",
+      "s15_6h_iops_by_pod",
+      "s17_6h_bottomk10_pod_cpu",
+      "s18_6h_mem_delta_by_ns"
+    ],
+    "7d": [
+      "d01_7d_node_cpu_mode",
+      "d02_7d_node_mem_avail",
+      "d03_7d_deriv_ws",
+      "d06_7d_iops_by_pod",
+      "d08_7d_rest_client_p99",
+      "d09_7d_last_running_by_ns"
+    ],
+    "rule": [
+      "r01_select_pod_info",
+      "r02_select_container_mem_regex",
+      "r03_rec_cpu_sum_irate",
+      "r04_rec_working_set_join",
+      "r05_rec_ns_cpu_requests",
+      "r06_rec_pod_owner_relabel",
+      "r07_rec_pod_owner_job_or",
+      "r08_alert_pod_not_ready",
+      "r09_alert_cpu_overcommit"
+    ],
+    "stat": [
+      "s01_stat_cpu_utilisation",
+      "s02_stat_cpu_requests_commitment",
+      "s03_stat_memory_utilisation",
+      "s04_stat_peak_cpu_1h",
+      "s05_stat_phase_changes_24h",
+      "s06_stat_cpu_seconds_by_ns_24h",
+      "s16_stat_resets_by_ns"
+    ]
+  },
+  "reference": "prometheus",
+  "scale": 64,
+  "scoring": {
+    "missing_floor_s": 300.0,
+    "missing_penalty": 2.0,
+    "rank_by": "relative_cold",
+    "time_add_s": 0.01,
+    "warm": "min of runs after cold"
+  },
+  "size": "L",
+  "step": 15,
+  "systems": [
+    {
+      "backend": "clickhouse",
+      "bytes_per_sample": 2.063243045895369,
+      "data_size_bytes": 147328943099,
+      "date": "2026-12-29",
+      "entry": "clickhouse",
+      "geomean_by_horizon": {
+        "24h": {
+          "cold_ms": 675.7345833696518,
+          "cold_rel": 1.008993793677731,
+          "n_horizon_queries": 5,
+          "n_queries": 5,
+          "partial": false,
+          "warm_ms": 406.27137930068585,
+          "warm_rel": 1.4679267301962509
+        },
+        "30d": {
+          "cold_ms": 257.4210474059437,
+          "cold_rel": 1.1305093805392255,
+          "n_horizon_queries": 3,
+          "n_queries": 3,
+          "partial": false,
+          "warm_ms": 66.37215849472116,
+          "warm_rel": 1.3138908816623953
+        },
+        "30d-hc": {
+          "cold_ms": 9237.390548465897,
+          "cold_rel": 1.0566717160560468,
+          "n_horizon_queries": 3,
+          "n_queries": 3,
+          "partial": false,
+          "warm_ms": 4827.045704106782,
+          "warm_rel": 1.1011729431720154
+        },
+        "30m": {
+          "cold_ms": 213.93938522802912,
+          "cold_rel": 1.0,
+          "n_horizon_queries": 2,
+          "n_queries": 2,
+          "partial": false,
+          "warm_ms": 92.9943899565262,
+          "warm_rel": 1.0
+        },
+        "6h": {
+          "cold_ms": 425.6126549370073,
+          "cold_rel": 1.0,
+          "n_horizon_queries": 5,
+          "n_queries": 5,
+          "partial": false,
+          "warm_ms": 231.70582582403736,
+          "warm_rel": 1.0
+        },
+        "7d": {
+          "cold_ms": 750.8509313706433,
+          "cold_rel": 1.1632182700975415,
+          "n_horizon_queries": 6,
+          "n_queries": 6,
+          "partial": false,
+          "warm_ms": 242.79557113031547,
+          "warm_rel": 1.4388947799868912
+        },
+        "rule": {
+          "cold_ms": 209.58553114845117,
+          "cold_rel": 2.140945845976016,
+          "n_horizon_queries": 9,
+          "n_queries": 9,
+          "partial": false,
+          "warm_ms": 96.9168353990892,
+          "warm_rel": 1.5485898106623388
+        },
+        "stat": {
+          "cold_ms": 250.95652175801615,
+          "cold_rel": 2.0456288054554363,
+          "n_horizon_queries": 7,
+          "n_queries": 7,
+          "partial": false,
+          "warm_ms": 94.03022394682185,
+          "warm_rel": 2.0719504678586698
+        }
+      },
+      "geomean_cold_ms": 298.34283486158176,
+      "geomean_warm_ms": 112.93845102504713,
+      "host": {
+        "instance_type": "m7g.4xlarge",
+        "iops": 40000,
+        "throughput_mibps": 1250,
+        "volume_gib": 1536
+      },
+      "image": "ClickHouse local version 27.1.1.2595 (official build).",
+      "instance_type": "m7g.4xlarge",
+      "load_time_s": 2548.105984311,
+      "machine": "m7g-4xlarge",
+      "n_common_queries": 24,
+      "promql_ok": 40,
+      "promql_total": 40,
+      "rank": 1,
+      "relative_cold": 1.3960702964720595,
+      "relative_warm": 1.4278270132531496,
+      "result": "clickhouse/results/L/20261229/m7g-4xlarge.json",
+      "samples_per_sec": 28023359.32636181,
+      "storage_accounting": "ch_parts_bytes",
+      "version": "27.1.1.2595"
+    },
+    {
+      "backend": "victoriametrics-single",
+      "bytes_per_sample": 1.7004813018423468,
+      "data_size_bytes": 121425400395,
+      "date": "2026-12-22",
+      "entry": "victoriametrics-single",
+      "geomean_by_horizon": {
+        "24h": {
+          "cold_ms": 1212.5574096094856,
+          "cold_rel": 1.800262749397559,
+          "n_horizon_queries": 5,
+          "n_queries": 5,
+          "partial": false,
+          "warm_ms": 334.5241306139081,
+          "warm_rel": 1.2678070629441882
+        },
+        "30d": {
+          "cold_ms": 237.04859825623757,
+          "cold_rel": 1.0463594732095143,
+          "n_horizon_queries": 3,
+          "n_queries": 3,
+          "partial": false,
+          "warm_ms": 48.99398387289237,
+          "warm_rel": 1.0381450525865605
+        },
+        "30d-hc": {
+          "cold_ms": 12025.395661866465,
+          "cold_rel": 1.3753020742670115,
+          "n_horizon_queries": 3,
+          "n_queries": 3,
+          "partial": false,
+          "warm_ms": 7420.781117870718,
+          "warm_rel": 1.6919252321673623
+        },
+        "30m": {
+          "cold_ms": 538.5061090039299,
+          "cold_rel": 2.448601221913696,
+          "n_horizon_queries": 2,
+          "n_queries": 2,
+          "partial": false,
+          "warm_ms": 208.1624538548022,
+          "warm_rel": 2.1344998606614687
+        },
+        "6h": {
+          "cold_ms": 1785.9354425875638,
+          "cold_rel": 4.117262473610688,
+          "n_horizon_queries": 5,
+          "n_queries": 5,
+          "partial": false,
+          "warm_ms": 578.1987804633465,
+          "warm_rel": 2.4329708227723255
+        },
+        "7d": {
+          "cold_ms": 737.1040867942806,
+          "cold_rel": 1.1478936310845267,
+          "n_horizon_queries": 6,
+          "n_queries": 6,
+          "partial": false,
+          "warm_ms": 169.21185111422704,
+          "warm_rel": 1.1028981571404675
+        },
+        "rule": {
+          "cold_ms": 345.5687409584086,
+          "cold_rel": 3.517043026500313,
+          "n_horizon_queries": 9,
+          "n_queries": 9,
+          "partial": false,
+          "warm_ms": 45.825644066360326,
+          "warm_rel": 1.1271985750320392
+        },
+        "stat": {
+          "cold_ms": 334.1358996793781,
+          "cold_rel": 2.7428607601804,
+          "n_horizon_queries": 7,
+          "n_queries": 7,
+          "partial": false,
+          "warm_ms": 26.104846631916693,
+          "warm_rel": 1.0366084846579642
+        }
+      },
+      "geomean_cold_ms": 479.4308758875925,
+      "geomean_warm_ms": 80.09389523703815,
+      "host": {
+        "instance_type": "m7g.4xlarge",
+        "iops": 40000,
+        "throughput_mibps": 1250,
+        "volume_gib": 1536
+      },
+      "image": "victoria-metrics-1.159.0",
+      "instance_type": "m7g.4xlarge",
+      "load_time_s": 3151.22384747,
+      "machine": "m7g-4xlarge",
+      "n_common_queries": 24,
+      "promql_ok": 40,
+      "promql_total": 40,
+      "rank": 2,
+      "relative_cold": 2.2315456135434237,
+      "relative_warm": 1.3085023198646355,
+      "result": "victoriametrics-single/results/L/20261222/m7g-4xlarge.json",
+      "samples_per_sec": 22659922.955752447,
+      "storage_accounting": "vm_data_dir",
+      "version": "1.159.0"
+    },
+    {
+      "backend": "victoriametrics-cluster",
+      "bytes_per_sample": 1.7047253808707046,
+      "data_size_bytes": 121728455180,
+      "date": "2026-12-22",
+      "entry": "victoriametrics-cluster",
+      "geomean_by_horizon": {
+        "24h": {
+          "cold_ms": 1875.260438769446,
+          "cold_rel": 2.76985677825867,
+          "n_horizon_queries": 5,
+          "n_queries": 5,
+          "partial": false,
+          "warm_ms": 707.328605627598,
+          "warm_rel": 2.621320238166428
+        },
+        "30d": {
+          "cold_ms": 378.8278116253847,
+          "cold_rel": 1.64579657308321,
+          "n_horizon_queries": 3,
+          "n_queries": 3,
+          "partial": false,
+          "warm_ms": 71.71358311155021,
+          "warm_rel": 1.4817142008929356
+        },
+        "30d-hc": {
+          "cold_ms": 32303.259684010038,
+          "cold_rel": 3.6923353617445467,
+          "n_horizon_queries": 3,
+          "n_queries": 3,
+          "partial": false,
+          "warm_ms": 16352.58116637316,
+          "warm_rel": 3.7249932330992066
+        },
+        "30m": {
+          "cold_ms": 853.3425817557405,
+          "cold_rel": 3.852662936158665,
+          "n_horizon_queries": 2,
+          "n_queries": 2,
+          "partial": false,
+          "warm_ms": 358.96729615926927,
+          "warm_rel": 3.5840761672279635
+        },
+        "6h": {
+          "cold_ms": 1194.132126414084,
+          "cold_rel": 2.7604518341469215,
+          "n_horizon_queries": 5,
+          "n_queries": 5,
+          "partial": false,
+          "warm_ms": 796.2360155064165,
+          "warm_rel": 3.327413924605363
+        },
+        "7d": {
+          "cold_ms": 1848.2855035859818,
+          "cold_rel": 2.8348676852991583,
+          "n_horizon_queries": 6,
+          "n_queries": 6,
+          "partial": false,
+          "warm_ms": 297.85836804393375,
+          "warm_rel": 1.858308345716002
+        },
+        "rule": {
+          "cold_ms": 530.9933052530558,
+          "cold_rel": 5.329472578753035,
+          "n_horizon_queries": 9,
+          "n_queries": 9,
+          "partial": false,
+          "warm_ms": 74.11940260796,
+          "warm_rel": 1.747743985800614
+        },
+        "stat": {
+          "cold_ms": 457.6818147256777,
+          "cold_rel": 3.6894429015502506,
+          "n_horizon_queries": 7,
+          "n_queries": 7,
+          "partial": false,
+          "warm_ms": 52.39661278566594,
+          "warm_rel": 2.089098630059771
+        }
+      },
+      "geomean_cold_ms": 651.5492559238369,
+      "geomean_warm_ms": 127.87147443841329,
+      "host": {
+        "instance_type": "m7g.4xlarge",
+        "iops": 40000,
+        "throughput_mibps": 1250,
+        "volume_gib": 1536
+      },
+      "image": "victoria-metrics-cluster-1.159.0",
+      "instance_type": "m7g.4xlarge",
+      "load_time_s": 6310.953195463,
+      "machine": "m7g-4xlarge",
+      "n_common_queries": 24,
+      "promql_ok": 40,
+      "promql_total": 40,
+      "rank": 3,
+      "relative_cold": 3.3813921782352607,
+      "relative_warm": 2.24831397874715,
+      "result": "victoriametrics-cluster/results/L/20261222/m7g-4xlarge.json",
+      "samples_per_sec": 11314691.677849038,
+      "storage_accounting": "vm_data_dir",
+      "version": "1.159.0"
+    },
+    {
+      "backend": "thanos",
+      "bytes_per_sample": 3.3036801083553056,
+      "data_size_bytes": 235904199299,
+      "date": "2026-12-26",
+      "entry": "thanos",
+      "geomean_by_horizon": {
+        "24h": {
+          "cold_ms": 3598.888880645563,
+          "cold_rel": 5.319817175403864,
+          "n_horizon_queries": 5,
+          "n_queries": 5,
+          "partial": false,
+          "warm_ms": 1348.7057247991327,
+          "warm_rel": 4.882732621146726
+        },
+        "30d": {
+          "cold_ms": 999.3762961748347,
+          "cold_rel": 4.281716932132548,
+          "n_horizon_queries": 3,
+          "n_queries": 3,
+          "partial": false,
+          "warm_ms": 262.740521091719,
+          "warm_rel": 4.8486386010689895
+        },
+        "30d-hc": {
+          "cold_ms": 85546.7572959988,
+          "cold_rel": 35.81870097539585,
+          "n_horizon_queries": 3,
+          "n_queries": 1,
+          "partial": true,
+          "warm_ms": 118990.47325100032,
+          "warm_rel": 79.74702934467328
+        },
+        "30m": {
+          "cold_ms": 717.8308257617921,
+          "cold_rel": 3.2480879259823774,
+          "n_horizon_queries": 2,
+          "n_queries": 2,
+          "partial": false,
+          "warm_ms": 676.0346631273147,
+          "warm_rel": 6.650712771456439
+        },
+        "6h": {
+          "cold_ms": 9569.876656204828,
+          "cold_rel": 21.958428691808813,
+          "n_horizon_queries": 5,
+          "n_queries": 5,
+          "partial": false,
+          "warm_ms": 1669.0179926140056,
+          "warm_rel": 6.925511799658143
+        },
+        "7d": {
+          "cold_ms": 2518.0402554491507,
+          "cold_rel": 3.8663981478496106,
+          "n_horizon_queries": 6,
+          "n_queries": 6,
+          "partial": false,
+          "warm_ms": 1425.1546180853727,
+          "warm_rel": 8.107673213040501
+        },
+        "rule": {
+          "cold_ms": 167.11441598706077,
+          "cold_rel": 1.7945349895150366,
+          "n_horizon_queries": 9,
+          "n_queries": 9,
+          "partial": false,
+          "warm_ms": 78.48287271323454,
+          "warm_rel": 1.692980424053648
+        },
+        "stat": {
+          "cold_ms": 693.66030207327,
+          "cold_rel": 5.997291661233408,
+          "n_horizon_queries": 7,
+          "n_queries": 7,
+          "partial": false,
+          "warm_ms": 125.92767921385337,
+          "warm_rel": 4.661358418997873
+        }
+      },
+      "geomean_cold_ms": 998.0527595755444,
+      "geomean_warm_ms": 292.1371457084927,
+      "host": {
+        "instance_type": "m7g.4xlarge",
+        "iops": 40000,
+        "throughput_mibps": 1250,
+        "volume_gib": 1536
+      },
+      "image": "thanos-0.42.5",
+      "instance_type": "m7g.4xlarge",
+      "load_time_s": 7517.071953715,
+      "machine": "m7g-4xlarge",
+      "n_common_queries": 24,
+      "promql_ok": 38,
+      "promql_total": 40,
+      "rank": 4,
+      "relative_cold": 5.361984370364812,
+      "relative_warm": 5.383982560659782,
+      "result": "thanos/results/L/20261226/m7g-4xlarge.json",
+      "samples_per_sec": 9499242.529494522,
+      "storage_accounting": "prom_live_tsdb_dir",
+      "version": "0.42.5"
+    },
+    {
+      "backend": "prometheus",
+      "bytes_per_sample": 3.2943254842204146,
+      "data_size_bytes": 235236218428,
+      "date": "2026-12-26",
+      "entry": "prometheus",
+      "geomean_by_horizon": {
+        "24h": {
+          "cold_ms": 7404.035748568953,
+          "cold_rel": 10.873115762607018,
+          "n_horizon_queries": 5,
+          "n_queries": 5,
+          "partial": false,
+          "warm_ms": 4856.384074313308,
+          "warm_rel": 17.021042879475665
+        },
+        "30d": {
+          "cold_ms": 1477.6236203793442,
+          "cold_rel": 6.322912889948757,
+          "n_horizon_queries": 3,
+          "n_queries": 3,
+          "partial": false,
+          "warm_ms": 738.6702748648473,
+          "warm_rel": 13.189446024346546
+        },
+        "30d-hc": {
+          "cold_ms": 212565.32106297853,
+          "cold_rel": 24.290307232274273,
+          "n_horizon_queries": 3,
+          "n_queries": 3,
+          "partial": false,
+          "warm_ms": 203208.01712692835,
+          "warm_rel": 46.26247502517673
+        },
+        "30m": {
+          "cold_ms": 702.0555723441349,
+          "cold_rel": 3.179968412606573,
+          "n_horizon_queries": 2,
+          "n_queries": 2,
+          "partial": false,
+          "warm_ms": 659.1898340391848,
+          "warm_rel": 6.491705561309582
+        },
+        "6h": {
+          "cold_ms": 12808.622536429662,
+          "cold_rel": 29.379607568889966,
+          "n_horizon_queries": 5,
+          "n_queries": 5,
+          "partial": false,
+          "warm_ms": 4169.908045874521,
+          "warm_rel": 17.22829488874467
+        },
+        "7d": {
+          "cold_ms": 5012.8974000261005,
+          "cold_rel": 7.713673178628618,
+          "n_horizon_queries": 6,
+          "n_queries": 6,
+          "partial": false,
+          "warm_ms": 3436.6274814106914,
+          "warm_rel": 19.37795177385587
+        },
+        "rule": {
+          "cold_ms": 79.38950503785829,
+          "cold_rel": 1.0,
+          "n_horizon_queries": 9,
+          "n_queries": 9,
+          "partial": false,
+          "warm_ms": 45.00766746157628,
+          "warm_rel": 1.1618065034444156
+        },
+        "stat": {
+          "cold_ms": 421.899684401513,
+          "cold_rel": 4.711771452821787,
+          "n_horizon_queries": 7,
+          "n_queries": 7,
+          "partial": false,
+          "warm_ms": 148.81974404745594,
+          "warm_rel": 6.981154217709154
+        }
+      },
+      "geomean_cold_ms": 883.1241970476557,
+      "geomean_warm_ms": 412.20332856880543,
+      "host": {
+        "instance_type": "m7g.4xlarge",
+        "iops": 40000,
+        "throughput_mibps": 1250,
+        "volume_gib": 1536
+      },
+      "image": "prometheus-3.17.0",
+      "instance_type": "m7g.4xlarge",
+      "load_time_s": 7531.870980818,
+      "machine": "m7g-4xlarge",
+      "n_common_queries": 24,
+      "promql_ok": 40,
+      "promql_total": 40,
+      "rank": 5,
+      "relative_cold": 5.6629643696392895,
+      "relative_warm": 8.191608855399277,
+      "result": "prometheus/results/L/20261226/m7g-4xlarge.json",
+      "samples_per_sec": 9480577.904461779,
+      "storage_accounting": "prom_live_tsdb_dir",
+      "version": "3.17.0"
+    },
+    {
+      "backend": "mimir",
+      "bytes_per_sample": 12.895353048779477,
+      "data_size_bytes": 920811893366,
+      "date": "2026-12-27",
+      "entry": "mimir",
+      "geomean_by_horizon": {
+        "24h": {
+          "cold_ms": 6552.961407050505,
+          "cold_rel": 9.624232463983423,
+          "n_horizon_queries": 5,
+          "n_queries": 5,
+          "partial": false,
+          "warm_ms": 3821.1323121793675,
+          "warm_rel": 13.546660708667417
+        },
+        "30d": {
+          "cold_ms": 3193.1622859017425,
+          "cold_rel": 13.539463828083651,
+          "n_horizon_queries": 3,
+          "n_queries": 3,
+          "partial": false,
+          "warm_ms": 498.90289251383217,
+          "warm_rel": 8.832527915621162
+        },
+        "30d-hc": {
+          "cold_ms": 118628.62124584305,
+          "cold_rel": 13.556472165175332,
+          "n_horizon_queries": 3,
+          "n_queries": 3,
+          "partial": false,
+          "warm_ms": 113005.61472753652,
+          "warm_rel": 25.727963969247025
+        },
+        "30m": {
+          "cold_ms": 914.2498610113287,
+          "cold_rel": 4.125322180054164,
+          "n_horizon_queries": 2,
+          "n_queries": 2,
+          "partial": false,
+          "warm_ms": 367.7912413938983,
+          "warm_rel": 3.662257696995476
+        },
+        "6h": {
+          "cold_ms": 4555.417768938344,
+          "cold_rel": 10.46394797157588,
+          "n_horizon_queries": 5,
+          "n_queries": 5,
+          "partial": false,
+          "warm_ms": 3141.9246187744748,
+          "warm_rel": 12.993425661954902
+        },
+        "7d": {
+          "cold_ms": 3746.0791596894023,
+          "cold_rel": 5.700689989125163,
+          "n_horizon_queries": 6,
+          "n_queries": 6,
+          "partial": false,
+          "warm_ms": 1754.9607958573963,
+          "warm_rel": 9.784648514122544
+        },
+        "rule": {
+          "cold_ms": 365.2631400073511,
+          "cold_rel": 3.7718357045169606,
+          "n_horizon_queries": 9,
+          "n_queries": 9,
+          "partial": false,
+          "warm_ms": 134.8830557029986,
+          "warm_rel": 2.625359669692967
+        },
+        "stat": {
+          "cold_ms": 943.0440310769885,
+          "cold_rel": 7.840500850974895,
+          "n_horizon_queries": 7,
+          "n_queries": 7,
+          "partial": false,
+          "warm_ms": 288.2298627040349,
+          "warm_rel": 8.562691870150408
+        }
+      },
+      "geomean_cold_ms": 1283.939285492813,
+      "geomean_warm_ms": 447.7047673124966,
+      "host": {
+        "instance_type": "m7g.4xlarge",
+        "iops": 40000,
+        "throughput_mibps": 1250,
+        "volume_gib": 1536
+      },
+      "image": "mimir-3.2.7",
+      "instance_type": "m7g.4xlarge",
+      "load_time_s": 16807.978256204,
+      "machine": "m7g-4xlarge",
+      "n_common_queries": 24,
+      "promql_ok": 40,
+      "promql_total": 40,
+      "rank": 6,
+      "relative_cold": 7.088598311120599,
+      "relative_warm": 7.7933609244230935,
+      "result": "mimir/results/L/20261227/m7g-4xlarge.json",
+      "samples_per_sec": 4248368.75152686,
+      "storage_accounting": "mimir_filesystem_blocks",
+      "version": "3.2.7"
+    },
+    {
+      "backend": "thanos-query-frontend",
+      "bytes_per_sample": 3.295190016202673,
+      "data_size_bytes": 235297951622,
+      "date": "2026-12-26",
+      "entry": "thanos-query-frontend",
+      "geomean_by_horizon": {
+        "24h": {
+          "cold_ms": 6593.8222143441435,
+          "cold_rel": 9.67030296373015,
+          "n_horizon_queries": 5,
+          "n_queries": 5,
+          "partial": false,
+          "warm_ms": 2977.2222695328123,
+          "warm_rel": 10.387562646641248
+        },
+        "30d": {
+          "cold_ms": 1641.3154903236793,
+          "cold_rel": 6.997871948224748,
+          "n_horizon_queries": 3,
+          "n_queries": 3,
+          "partial": false,
+          "warm_ms": 849.0494788996813,
+          "warm_rel": 14.670824505873137
+        },
+        "30d-hc": {
+          "cold_ms": 236731.8051921764,
+          "cold_rel": 27.0517450597555,
+          "n_horizon_queries": 3,
+          "n_queries": 3,
+          "partial": false,
+          "warm_ms": 107433.10932473344,
+          "warm_rel": 24.45934849432974
+        },
+        "30m": {
+          "cold_ms": 766.7419455472433,
+          "cold_rel": 3.466561554227308,
+          "n_horizon_queries": 2,
+          "n_queries": 2,
+          "partial": false,
+          "warm_ms": 694.7848550109265,
+          "warm_rel": 6.8318067777039735
+        },
+        "6h": {
+          "cold_ms": 13114.435723766357,
+          "cold_rel": 30.065878077931092,
+          "n_horizon_queries": 5,
+          "n_queries": 5,
+          "partial": false,
+          "warm_ms": 3533.4347126357643,
+          "warm_rel": 14.599119944693959
+        },
+        "7d": {
+          "cold_ms": 5014.210211988251,
+          "cold_rel": 7.6306312143849695,
+          "n_horizon_queries": 6,
+          "n_queries": 6,
+          "partial": false,
+          "warm_ms": 2554.2710432912163,
+          "warm_rel": 13.767596171051924
+        },
+        "rule": {
+          "cold_ms": 251.60159528125752,
+          "cold_rel": 2.6400139748862506,
+          "n_horizon_queries": 9,
+          "n_queries": 9,
+          "partial": false,
+          "warm_ms": 129.63032698832777,
+          "warm_rel": 2.5485980651835844
+        },
+        "stat": {
+          "cold_ms": 745.466329847397,
+          "cold_rel": 6.342832830429514,
+          "n_horizon_queries": 7,
+          "n_queries": 7,
+          "partial": false,
+          "warm_ms": 148.17339982730354,
+          "warm_rel": 4.913956748515461
+        }
+      },
+      "geomean_cold_ms": 1468.6567687154763,
+      "geomean_warm_ms": 497.93837549858983,
+      "host": {
+        "instance_type": "m7g.4xlarge",
+        "iops": 40000,
+        "throughput_mibps": 1250,
+        "volume_gib": 1536
+      },
+      "image": "thanos-0.42.5",
+      "instance_type": "m7g.4xlarge",
+      "load_time_s": 7570.457775476,
+      "machine": "m7g-4xlarge",
+      "n_common_queries": 24,
+      "promql_ok": 40,
+      "promql_total": 40,
+      "rank": 7,
+      "relative_cold": 7.470786582429657,
+      "relative_warm": 7.748118958172938,
+      "result": "thanos-query-frontend/results/L/20261226/m7g-4xlarge.json",
+      "samples_per_sec": 9432255.184265953,
+      "storage_accounting": "prom_live_tsdb_dir",
+      "version": "0.42.5"
+    },
+    {
+      "backend": "cortex",
+      "bytes_per_sample": 13.333187841935308,
+      "data_size_bytes": 952076138970,
+      "date": "2026-12-27",
+      "entry": "cortex",
+      "geomean_by_horizon": {
+        "24h": {
+          "cold_ms": 17969.82259613705,
+          "cold_rel": 26.29715184368982,
+          "n_horizon_queries": 5,
+          "n_queries": 5,
+          "partial": false,
+          "warm_ms": 16182.02604888245,
+          "warm_rel": 56.15077333218254
+        },
+        "30d": {
+          "cold_ms": 7018.72292274907,
+          "cold_rel": 29.709036885318053,
+          "n_horizon_queries": 3,
+          "n_queries": 3,
+          "partial": false,
+          "warm_ms": 1843.6545250798956,
+          "warm_rel": 31.623573423969827
+        },
+        "30d-hc": {
+          "cold_ms": 364473.0797962092,
+          "cold_rel": 41.648264245452864,
+          "n_horizon_queries": 3,
+          "n_queries": 3,
+          "partial": false,
+          "warm_ms": 360559.31695321645,
+          "warm_rel": 82.08330876647327
+        },
+        "30m": {
+          "cold_ms": 1973.4330234576375,
+          "cold_rel": 8.85056798290742,
+          "n_horizon_queries": 2,
+          "n_queries": 2,
+          "partial": false,
+          "warm_ms": 1869.5398568565265,
+          "warm_rel": 18.21730321686779
+        },
+        "6h": {
+          "cold_ms": 11500.60661304863,
+          "cold_rel": 26.373292107552253,
+          "n_horizon_queries": 5,
+          "n_queries": 5,
+          "partial": false,
+          "warm_ms": 11101.960782541772,
+          "warm_rel": 45.7658554425479
+        },
+        "7d": {
+          "cold_ms": 10671.361068375081,
+          "cold_rel": 16.14031089817429,
+          "n_horizon_queries": 6,
+          "n_queries": 6,
+          "partial": false,
+          "warm_ms": 6380.534825809193,
+          "warm_rel": 34.50574223043715
+        },
+        "rule": {
+          "cold_ms": 358.97251277538527,
+          "cold_rel": 3.6851536668044518,
+          "n_horizon_queries": 9,
+          "n_queries": 9,
+          "partial": false,
+          "warm_ms": 153.46007476275085,
+          "warm_rel": 2.9945276203483813
+        },
+        "stat": {
+          "cold_ms": 1362.0371262605602,
+          "cold_rel": 11.373179278470756,
+          "n_horizon_queries": 7,
+          "n_queries": 7,
+          "partial": false,
+          "warm_ms": 402.1959886914988,
+          "warm_rel": 14.170477674967811
+        }
+      },
+      "geomean_cold_ms": 2579.6622513372195,
+      "geomean_warm_ms": 1123.7779148630218,
+      "host": {
+        "instance_type": "m7g.4xlarge",
+        "iops": 40000,
+        "throughput_mibps": 1250,
+        "volume_gib": 1536
+      },
+      "image": "cortex-1.22.0",
+      "instance_type": "m7g.4xlarge",
+      "load_time_s": 15767.611473338,
+      "machine": "m7g-4xlarge",
+      "n_common_queries": 24,
+      "promql_ok": 40,
+      "promql_total": 40,
+      "rank": 8,
+      "relative_cold": 13.422633287048825,
+      "relative_warm": 19.261103703256417,
+      "result": "cortex/results/L/20261227/m7g-4xlarge.json",
+      "samples_per_sec": 4528681.450627047,
+      "storage_accounting": "cortex_filesystem_blocks",
+      "version": "1.22.0"
+    },
+    {
+      "backend": "elasticsearch",
+      "bytes_per_sample": 1.5359807807300472,
+      "data_size_bytes": 109678995645,
+      "date": "2026-12-17",
+      "entry": "elasticsearch",
+      "geomean_by_horizon": {
+        "24h": {
+          "cold_ms": 35810.60957989073,
+          "cold_rel": 283.3450692165186,
+          "n_horizon_queries": 5,
+          "n_queries": 2,
+          "partial": true,
+          "warm_ms": 33472.48083138225,
+          "warm_rel": 652.8644260650514
+        },
+        "30d": {
+          "cold_ms": 3950.780691336801,
+          "cold_rel": 89.25168577515069,
+          "n_horizon_queries": 3,
+          "n_queries": 2,
+          "partial": true,
+          "warm_ms": 814.3005463140473,
+          "warm_rel": 126.35687036169993
+        },
+        "30d-hc": {
+          "cold_ms": 65524.32816680348,
+          "cold_rel": 7.488481571141488,
+          "n_horizon_queries": 3,
+          "n_queries": 3,
+          "partial": false,
+          "warm_ms": 61623.25333834272,
+          "warm_rel": 14.03094136947865
+        },
+        "30m": {
+          "cold_ms": 13291.154795976223,
+          "cold_rel": 59.354768229082204,
+          "n_horizon_queries": 2,
+          "n_queries": 2,
+          "partial": false,
+          "warm_ms": 7694.712888909015,
+          "warm_rel": 74.7077915563741
+        },
+        "6h": {
+          "cold_ms": 19550.32929590145,
+          "cold_rel": 88.85107765633799,
+          "n_horizon_queries": 5,
+          "n_queries": 4,
+          "partial": true,
+          "warm_ms": 15114.422796895258,
+          "warm_rel": 130.0180101760607
+        },
+        "7d": {
+          "cold_ms": 4437.0585370386025,
+          "cold_rel": 34.37018615053817,
+          "n_horizon_queries": 6,
+          "n_queries": 4,
+          "partial": true,
+          "warm_ms": 1206.5890446769133,
+          "warm_rel": 50.911680799434315
+        },
+        "rule": {
+          "cold_ms": 3745.9705965296175,
+          "cold_rel": 607.2449672692272,
+          "n_horizon_queries": 9,
+          "n_queries": 4,
+          "partial": true,
+          "warm_ms": 331.7103595677454,
+          "warm_rel": 304.37312316601793
+        },
+        "stat": {
+          "cold_ms": 2752.1429904376496,
+          "cold_rel": 98.47597437982635,
+          "n_horizon_queries": 7,
+          "n_queries": 5,
+          "partial": true,
+          "warm_ms": 276.01085901928957,
+          "warm_rel": 46.62114749748664
+        }
+      },
+      "geomean_cold_ms": 7075.052327410208,
+      "geomean_warm_ms": 1874.409339905176,
+      "host": {
+        "instance_type": "m7g.4xlarge",
+        "iops": 40000,
+        "throughput_mibps": 1250,
+        "volume_gib": 1536
+      },
+      "image": "elasticsearch-9.6.0",
+      "instance_type": "m7g.4xlarge",
+      "load_time_s": 165053.540443897,
+      "machine": "m7g-4xlarge",
+      "n_common_queries": 24,
+      "promql_ok": 26,
+      "promql_total": 40,
+      "rank": 9,
+      "relative_cold": 113.81193463899997,
+      "relative_warm": 114.87197445126078,
+      "result": "elasticsearch/results/L/20261217/m7g-4xlarge.json",
+      "samples_per_sec": 432626.2218184385,
+      "storage_accounting": "es_data_dir",
+      "version": "9.6.0"
+    }
+  ],
+  "total_samples": 71406489600
+}

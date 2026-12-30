@@ -3,11 +3,10 @@
 # architecture, checked against its checksum here, so a rerun measures the same binary; or a local linux-release build
 # from TRITIUM instead.
 set -e
-release=https://github.com/xmaton/tritium-release/releases/download/v0.1.0
-# The release's SHA256SUMS (release/make-release.sh prints it). Empty for an architecture v0.1.0 has no binary of
-# yet: the check fails there.
-sha256_x86_64=f10384d636b261bb95424569c0ca84d2780fa28d34acb6d80467189fc3c523cc
-sha256_aarch64=
+release=https://github.com/xmaton/tritium-release/releases/download/v0.3.0
+# The release's SHA256SUMS (release/make-release.sh prints it).
+sha256_x86_64=18dd55588f354fc889f76e7eb6ac03efdc6a771276e7df3931b40723acdc8ad9
+sha256_aarch64=51b995460866cd57c2f18e6e81087720a7a1d41435790646ae82e0e7fcdc72e3
 
 sudo apt-get update -y
 sudo apt-get install -y curl

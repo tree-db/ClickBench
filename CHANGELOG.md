@@ -2,6 +2,12 @@
 
 Changes in the benchmark methodology or presentation, as well as major news.
 
+### 2026-12-15
+Merged the [Time Series Benchmark](https://benchmark.clickhouse.com/timeseries/) - time-series ingest and PromQL queries - into the ClickBench repository, as the [`timeseries`](timeseries/) directory. Its runs are launched, collected and published with the same automation as ClickBench. (Jordi Villar)
+
+### 2026-12-13
+Cold query runtimes now also include the system startup time. This eliminates unfairness and the potential for cheating if a system does precalculation during startup. (Alexey Milovidov)
+
 ### 2026-11-18
 Added `Vortex` to the "Storage" selector. Vortex entries were `Native` before. (Maksim Dergousov)
 
